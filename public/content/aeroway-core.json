@@ -1,0 +1,37 @@
+{
+  "format": "aeroway-content-0.1",
+  "city": {
+    "id": "west-metro",
+    "name": "West Metro Aeroways",
+    "geography": ["java-sea", "western-hangar", "central-skyline", "salak-forest"],
+    "districts": ["western-coast", "central-boulevard", "old-canal", "southern-garden"]
+  },
+  "tools": [
+    { "id": "scan", "verb": "scan", "continuous": true },
+    { "id": "camera", "verb": "photograph", "continuous": false },
+    { "id": "drop", "verb": "drop", "continuous": false }
+  ],
+  "missions": [
+    {
+      "id": "last-train-central",
+      "title": "The Last Train Through Central",
+      "estimatedMinutes": [8, 12],
+      "objectives": [
+        { "verb": "follow", "target": "central-line-train", "seconds": 7.5 },
+        { "verb": "scan", "target": "central-line-bridge", "coverage": 1 },
+        { "verb": "photograph", "target": "bridge-crossing", "minimumScore": 45 }
+      ],
+      "reward": { "base": 120, "quality": "photo-score", "sticker": "central-line" },
+      "worldChange": "central-line-night-lights"
+    }
+  ],
+  "sideRequests": [
+    {
+      "id": "rooftop-market-parcel",
+      "verb": "drop",
+      "target": "garden-market-roof",
+      "optional": true,
+      "reward": { "base": 30, "quality": "drop-accuracy" }
+    }
+  ]
+}
